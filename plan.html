@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>配一套 · 肤择 SkinPick</title>
+<meta name="description" content="按肤质、诉求、预算生成一套护肤品与彩妆清单，附推荐理由、使用顺序与成分冲突提醒。" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fcecef'/%3E%3Cg fill='%23c2556d'%3E%3Cellipse cx='16' cy='9' rx='4' ry='6'/%3E%3Cellipse cx='16' cy='23' rx='4' ry='6'/%3E%3Cellipse cx='9' cy='16' rx='6' ry='4'/%3E%3Cellipse cx='23' cy='16' rx='6' ry='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23fff5f2'/%3E%3C/svg%3E" />
+</head>
+<body data-page="plan">
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-blossom" viewBox="0 0 24 24">
+    <g fill="currentColor">
+      <ellipse cx="12" cy="6" rx="3" ry="5"/><ellipse cx="12" cy="18" rx="3" ry="5"/>
+      <ellipse cx="6" cy="12" rx="5" ry="3"/><ellipse cx="18" cy="12" rx="5" ry="3"/>
+    </g>
+    <circle cx="12" cy="12" r="2.6" fill="#fff6f1"/>
+  </symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20 4c0 8-5.6 14-12 14H5l1.2-3.2C8 8.6 13.4 4 20 4z"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="logo-flower" aria-hidden="true"><use href="#i-blossom"/></svg>
+      肤择 <small>SkinPick</small>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="search.html">查产品</a>
+      <a href="plan.html" class="on">配一套</a>
+      <a href="cabinet.html">我的化妆台</a>
+      <a href="data.html">数据说明</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+
+  <section class="page-head">
+    <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg> 第 2 件事 · 配一套</p>
+    <h1>告诉我你的情况，给你排好一整套</h1>
+    <p class="sub">先按肤质和预算过滤，再按诉求排序，最后跑一遍成分冲突规则。答案会存在这台设备上，下次打开还在。</p>
+  </section>
+
+  <section id="quiz" class="card">
+    <div class="q">
+      <label class="q-label">你的肤质</label>
+      <div class="chips" data-group="skin">
+        <button class="chip" data-val="油">油皮</button>
+        <button class="chip" data-val="混油">混油</button>
+        <button class="chip" data-val="中性">中性</button>
+        <button class="chip" data-val="混干">混干</button>
+        <button class="chip" data-val="干">干皮</button>
+        <button class="chip" data-val="敏感">敏感肌</button>
+        <button class="chip" data-val="痘">痘肌</button>
+      </div>
+      <p class="hint">选最接近的一项；如果长期泛红刺痛，请同时选「敏感肌」。</p>
+    </div>
+
+    <div class="q">
+      <label class="q-label">主要困扰 <small>（可多选，最多 3 个）</small></label>
+      <div class="chips" data-group="needs">
+        <button class="chip" data-val="控油">出油多 / 毛孔</button>
+        <button class="chip" data-val="祛痘">闭口痘痘</button>
+        <button class="chip" data-val="保湿">干燥起皮</button>
+        <button class="chip" data-val="修护">泛红敏感 / 屏障受损</button>
+        <button class="chip" data-val="美白">暗沉痘印</button>
+        <button class="chip" data-val="抗老">细纹松弛</button>
+        <button class="chip" data-val="遮瑕">底妆不服帖</button>
+        <button class="chip" data-val="持妆">脱妆出油</button>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="q-label">单件预算上限</label>
+      <div class="range-row">
+        <input id="budget" type="range" min="50" max="3000" step="50" value="300" />
+        <output id="budgetOut">300 元</output>
+      </div>
+      <p class="hint">学生党建议 150 以内。预算只是上限，不是必须花掉。</p>
+    </div>
+
+    <div class="q">
+      <label class="q-label">预算怎么用</label>
+      <div class="chips" data-group="mode">
+        <button class="chip on" data-val="value">够用就好 · 省钱</button>
+        <button class="chip" data-val="max">预算内 · 选更好的</button>
+      </div>
+      <p class="hint">默认每件选「对症里最便宜的那支」。切到右边后，会在同样对症的候选里用贵一点的那支——预算越高，差别越明显。</p>
+    </div>
+
+    <div class="q">
+      <label class="q-label">特殊情况</label>
+      <div class="chips" data-group="flags">
+        <button class="chip" data-val="pregnant">孕期 / 哺乳期</button>
+        <button class="chip" data-val="post_medical">近两周做过医美</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="buildBtn" class="btn primary" disabled>生成我的方案</button>
+      <button id="resetBtn" class="btn ghost">重置</button>
+      <span id="quizTip" class="tip">请先选择肤质</span>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2 class="card-title">你的方案</h2>
+    <div id="profileLine" class="profile-line"></div>
+    <div id="poolLine" class="pool-line"></div>
+    <div id="planNotes"></div>
+
+    <div id="conflictBox" class="conflict-box"></div>
+
+    <h3 class="h3">按这个顺序用</h3>
+    <div id="routineList" class="routine"></div>
+    <p class="hint small">顺序按「卸妆 → 洁面 → 水 → 精华 → 眼霜 → 面膜 → 面霜 → 防晒 → 底妆」排列；同一层里同类产品只留一件，多了就是浪费钱。
+      「早」= 早上用，「晚」= 晚上用，两个都亮就是早晚都用；只有晚上才涂的东西（卸妆、面膜、A醇）不要挪到早上。双击任意一条可以加进化妆台。</p>
+  </section>
+
+  <a class="nextstep" href="cabinet.html">
+    <span><b>手头已经有几件在用了？</b>加进化妆台，看看它们和这套会不会打架。</span>
+    <span class="maplink">去化妆台 →</span>
+  </a>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="fleur">❀</p>
+    <p>肤择 SkinPick · 课程演示项目 · 产品价格与成分信息为演示数据，购买请以官方信息为准。</p>
+    <p>本工具不构成医疗建议。持续泛红、爆痘、过敏请及时就医。</p>
+      <p>与所涉品牌无隶属或合作关系，本站不销售任何商品。</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

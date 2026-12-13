@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>查产品 · 肤择 SkinPick</title>
+<meta name="description" content="搜索护肤品与彩妆：按产品名、品牌、成分、功效、肤质检索，支持品类、肤质、价格筛选，展开看成分标记与冲突。" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fcecef'/%3E%3Cg fill='%23c2556d'%3E%3Cellipse cx='16' cy='9' rx='4' ry='6'/%3E%3Cellipse cx='16' cy='23' rx='4' ry='6'/%3E%3Cellipse cx='9' cy='16' rx='6' ry='4'/%3E%3Cellipse cx='23' cy='16' rx='6' ry='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23fff5f2'/%3E%3C/svg%3E" />
+</head>
+<body data-page="search">
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-blossom" viewBox="0 0 24 24">
+    <g fill="currentColor">
+      <ellipse cx="12" cy="6" rx="3" ry="5"/><ellipse cx="12" cy="18" rx="3" ry="5"/>
+      <ellipse cx="6" cy="12" rx="5" ry="3"/><ellipse cx="18" cy="12" rx="5" ry="3"/>
+    </g>
+    <circle cx="12" cy="12" r="2.6" fill="#fff6f1"/>
+  </symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20 4c0 8-5.6 14-12 14H5l1.2-3.2C8 8.6 13.4 4 20 4z"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M15.8 15.8 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="logo-flower" aria-hidden="true"><use href="#i-blossom"/></svg>
+      肤择 <small>SkinPick</small>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="search.html" class="on">查产品</a>
+      <a href="plan.html">配一套</a>
+      <a href="cabinet.html">我的化妆台</a>
+      <a href="data.html">数据说明</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+
+  <section class="page-head">
+    <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg> 第 1 件事 · 检索</p>
+    <h1>查一支产品、一个成分、一种肤质</h1>
+    <p class="sub" id="seScoped">全站可搜。搜的是<b>成分和适用面</b>，不是销量榜。</p>
+  </section>
+
+  <section class="card">
+    <div class="searchbar">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="试试：水杨酸 / 敏感肌 防晒 / 平价 精华 / 宝拉珍选" aria-label="搜索产品、成分或功效" />
+      <button id="qClear" class="qclear" type="button" title="清空">×</button>
+    </div>
+
+    <div class="hotrow">
+      <span class="hotlabel">大家在搜</span>
+      <div id="hotChips" class="hotchips"></div>
+    </div>
+
+    <div class="filters">
+      <label>品类 <select id="fCat"><option value="">全部</option></select></label>
+      <label>适合肤质 <select id="fSkin"><option value="">不限</option></select></label>
+      <label>单价上限 <select id="fMax">
+        <option value="">不限</option>
+        <option value="100">100 元以内</option>
+        <option value="200">200 元以内</option>
+        <option value="300">300 元以内</option>
+        <option value="500">500 元以内</option>
+        <option value="800">800 元以内</option>
+        <option value="1500">1500 元以内</option>
+        <option value="3000">3000 元以内</option>
+      </select></label>
+      <label>排序 <select id="fSort">
+        <option value="match">相关度</option>
+        <option value="priceAsc">价格从低到高</option>
+        <option value="priceDesc">价格从高到低</option>
+      </select></label>
+      <button id="fMySkin" class="btn ghost tiny" type="button">只看适合我的肤质</button>
+      <button id="fReset" class="btn ghost tiny" type="button">重置筛选</button>
+    </div>
+
+    <p id="searchMeta" class="search-meta"></p>
+    <div id="searchResults" class="results"></div>
+    <div id="searchEmpty" class="hint empty-box" hidden></div>
+    <p class="hint small">命中靠关键词加权：产品名 6 分、品牌 5 分、功效与成分 4 分、品类与卖点 3 分、肤质 2 分。靠同义词命中的卡片会标一行「关联：…」，不假装是直接命中。</p>
+  </section>
+
+  <a class="nextstep" href="plan.html">
+    <span><b>不知道具体买什么？</b>回答三个问题，直接给你排好一整套。</span>
+    <span class="maplink">去配一套 →</span>
+  </a>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="fleur">❀</p>
+    <p>肤择 SkinPick · 课程演示项目 · 产品价格与成分信息为演示数据，购买请以官方信息为准。</p>
+    <p>本工具不构成医疗建议。持续泛红、爆痘、过敏请及时就医。</p>
+      <p>与所涉品牌无隶属或合作关系，本站不销售任何商品。</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

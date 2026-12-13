@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>肤择 · 化妆品智能适配</title>
+<meta name="description" content="搜索护肤品与彩妆、按肤质预算诉求推荐、检查成分冲突与搭配顺序。基于真实用户评论数据。" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fcecef'/%3E%3Cg fill='%23c2556d'%3E%3Cellipse cx='16' cy='9' rx='4' ry='6'/%3E%3Cellipse cx='16' cy='23' rx='4' ry='6'/%3E%3Cellipse cx='9' cy='16' rx='6' ry='4'/%3E%3Cellipse cx='23' cy='16' rx='6' ry='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23fff5f2'/%3E%3C/svg%3E" />
+</head>
+<body data-page="index">
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-blossom" viewBox="0 0 24 24">
+    <g fill="currentColor">
+      <ellipse cx="12" cy="6" rx="3" ry="5"/>
+      <ellipse cx="12" cy="18" rx="3" ry="5"/>
+      <ellipse cx="6" cy="12" rx="5" ry="3"/>
+      <ellipse cx="18" cy="12" rx="5" ry="3"/>
+    </g>
+    <circle cx="12" cy="12" r="2.6" fill="#fff6f1"/>
+  </symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20 4c0 8-5.6 14-12 14H5l1.2-3.2C8 8.6 13.4 4 20 4z"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M15.8 15.8 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="logo-flower" aria-hidden="true"><use href="#i-blossom"/></svg>
+      肤择 <small>SkinPick</small>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="on">首页</a>
+      <a href="search.html">查产品</a>
+      <a href="plan.html">配一套</a>
+      <a href="cabinet.html">我的化妆台</a>
+      <a href="data.html">数据说明</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg> 从 <span id="heroSample">—</span> 条真实评论里长出来的一本小册子</p>
+      <h1>不推荐爆款，<br>只推荐<em>适合你</em>的那一支</h1>
+      <p class="sub">想查一支口红、一支精华、一个成分能不能用？先搜；不确定买什么，就回答几个问题，得到<strong>先用什么、后用什么、哪两件不能一起用</strong>。每条提醒都附真实用户原话。</p>
+      <form class="quickbar" action="search.html" method="get" role="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input name="q" type="search" autocomplete="off" placeholder="试试：水杨酸 / 敏感肌 防晒 / 平价 精华 / 宝拉珍选" aria-label="搜索产品、成分或功效" />
+        <button type="submit" class="btn primary">搜一下</button>
+      </form>
+      <div class="hero-cta">
+        <a class="btn ghost" href="plan.html">直接帮我配一套</a>
+        <a class="btn ghost" href="cabinet.html">看看我的化妆台</a>
+      </div>
+      <div class="hero-chips">
+        <span>产品与成分检索</span><span>肤质适配</span><span>成分冲突检测</span><span>预算内组合</span><span>避雷证据</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 240 260" class="bouquet">
+        <g class="stem" fill="none" stroke="#8fae94" stroke-width="2.4" stroke-linecap="round">
+          <path d="M120 250C118 200 112 170 104 132"/>
+          <path d="M120 250c6-44 18-78 34-116"/>
+          <path d="M120 250c-2-30-2-56-4-84"/>
+        </g>
+        <g fill="#a9c5ac">
+          <ellipse cx="96" cy="176" rx="17" ry="7.5" transform="rotate(-24 96 176)"/>
+          <ellipse cx="152" cy="156" rx="18" ry="8" transform="rotate(26 152 156)"/>
+          <ellipse cx="104" cy="214" rx="13" ry="6" transform="rotate(-14 104 214)"/>
+        </g>
+        <g class="blooms">
+          <g transform="translate(104 112)">
+            <g fill="#e8a3b1">
+              <ellipse cx="0" cy="-22" rx="12" ry="20"/><ellipse cx="0" cy="22" rx="12" ry="20"/>
+              <ellipse cx="-22" cy="0" rx="20" ry="12"/><ellipse cx="22" cy="0" rx="20" ry="12"/>
+            </g>
+            <circle r="11" fill="#fdf0e2"/>
+            <circle r="4" fill="#d98a5f"/>
+          </g>
+          <g transform="translate(158 84) scale(.8)">
+            <g fill="#f0bcc6">
+              <ellipse cx="0" cy="-20" rx="10" ry="17"/><ellipse cx="0" cy="20" rx="10" ry="17"/>
+              <ellipse cx="-20" cy="0" rx="17" ry="10"/><ellipse cx="20" cy="0" rx="17" ry="10"/>
+            </g>
+            <circle r="9" fill="#fdf0e2"/><circle r="3.4" fill="#d98a5f"/>
+          </g>
+          <g transform="translate(88 52) scale(.62)">
+            <g fill="#f6d3d9">
+              <ellipse cx="0" cy="-20" rx="10" ry="17"/><ellipse cx="0" cy="20" rx="10" ry="17"/>
+              <ellipse cx="-20" cy="0" rx="17" ry="10"/><ellipse cx="20" cy="0" rx="17" ry="10"/>
+            </g>
+            <circle r="9" fill="#fdf0e2"/><circle r="3.4" fill="#d98a5f"/>
+          </g>
+        </g>
+      </svg>
+      <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- 页面地图 -->
+  <section class="card pagemap-card">
+    <h2 class="card-title">这里有三件事，分别放在三个页面
+      <small>不用在一页里往下滚，点进去就是那一件事</small></h2>
+    <div class="pagemap">
+      <a class="mapcard" href="search.html">
+        <span class="mapic">01</span>
+        <h3>查产品</h3>
+        <p>搜一支产品、一个成分、一种肤质。按品类、肤质、价格筛，展开看成分标记、避雷提示，以及它和你手上产品的冲突。</p>
+        <span class="maplink">进入检索 →</span>
+      </a>
+      <a class="mapcard" href="plan.html">
+        <span class="mapic">02</span>
+        <h3>配一套</h3>
+        <p>回答肤质、困扰、预算三个问题，得到一张按「卸妆 → 洁面 → 水 → 精华 → 面霜 → 防晒」排好的清单，附推荐理由。</p>
+        <span class="maplink">开始配 →</span>
+      </a>
+      <a class="mapcard" href="cabinet.html">
+        <span class="mapic">03</span>
+        <h3>我的化妆台</h3>
+        <p>把已经在用的产品加进来，两两比对成分冲突，告诉你哪两件不能叠、应该怎么错开、为什么。</p>
+        <span class="maplink">打开化妆台 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="card datastrip-card">
+    <h2 class="card-title">这些结论从哪来
+      <small><a href="data.html">完整口径 →</a></small></h2>
+    <div id="dataStats" class="stats"></div>
+    <p class="hint">需求来自小红书评论，不来自厂商；检索是关键词加权，不是竞价排名；推荐是规则引擎，不是价高者得。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="fleur">❀</p>
+    <p>肤择 SkinPick · 课程演示项目 · 产品价格与成分信息为演示数据，购买请以官方信息为准。</p>
+    <p>本工具不构成医疗建议。持续泛红、爆痘、过敏请及时就医。</p>
+      <p>与所涉品牌无隶属或合作关系，本站不销售任何商品。</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

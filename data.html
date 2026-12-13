@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>数据说明 · 肤择 SkinPick</title>
+<meta name="description" content="数据从哪来、清洗到什么程度、推荐与冲突规则怎么定、有哪些已知局限。" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fcecef'/%3E%3Cg fill='%23c2556d'%3E%3Cellipse cx='16' cy='9' rx='4' ry='6'/%3E%3Cellipse cx='16' cy='23' rx='4' ry='6'/%3E%3Cellipse cx='9' cy='16' rx='6' ry='4'/%3E%3Cellipse cx='23' cy='16' rx='6' ry='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23fff5f2'/%3E%3C/svg%3E" />
+</head>
+<body data-page="data">
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-blossom" viewBox="0 0 24 24">
+    <g fill="currentColor">
+      <ellipse cx="12" cy="6" rx="3" ry="5"/><ellipse cx="12" cy="18" rx="3" ry="5"/>
+      <ellipse cx="6" cy="12" rx="5" ry="3"/><ellipse cx="18" cy="12" rx="5" ry="3"/>
+    </g>
+    <circle cx="12" cy="12" r="2.6" fill="#fff6f1"/>
+  </symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20 4c0 8-5.6 14-12 14H5l1.2-3.2C8 8.6 13.4 4 20 4z"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="logo-flower" aria-hidden="true"><use href="#i-blossom"/></svg>
+      肤择 <small>SkinPick</small>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="search.html">查产品</a>
+      <a href="plan.html">配一套</a>
+      <a href="cabinet.html">我的化妆台</a>
+      <a href="data.html" class="on">数据说明</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+
+  <section class="page-head">
+    <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg> 附 · 数据与口径</p>
+    <h1>这个推荐是怎么来的</h1>
+    <p class="sub">数据从评论里来，规则从评论里来，产品的成分标记是人工整理的演示数据。这一页把每一步都摊开说清楚。</p>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">先看数字</h2>
+    <div id="dataStats" class="stats"></div>
+    <p class="hint">有效留存率 = 清洗后保留的评论 / 抓到的原始评论。丢掉的部分主要是「求链接」「已购入」「蹲」这类不含信息的短评。</p>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">数据链路：从笔记到一张清单</h2>
+    <ol class="method steps">
+      <li><strong>抓。</strong>按关键词搜索小红书护肤/彩妆笔记，进笔记页抓评论，连楼中楼。落到 `notes.json` / `comments.json`。</li>
+      <li><strong>洗。</strong>去广告、去「求链接」、去重复短评、去纯表情，只留有信息量的长评论；再做需求分类（12 类）与痛感/空白标记。</li>
+      <li><strong>算。</strong>把每类需求的提及量、痛感率、供给空白、竞争密度合成机会分；同一套打分用来判断「值不值得做」。</li>
+      <li><strong>用。</strong>产品库按品类、肤质、价格、成分标记建索引；推荐走规则引擎（过滤 → 排序 → 冲突检测），冲突规则每条挂用户原话。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">四条原则</h2>
+    <ul class="method">
+      <li><strong>需求来自评论，不来自厂商。</strong>采集小红书护肤/彩妆相关笔记下的评论，清洗后只保留与决策相关的长评论，按 12 类需求归类。</li>
+      <li><strong>检索是关键词加权，不是竞价排名。</strong>产品名、品牌、功效标签、成分中文名、适合肤质都进索引；搜「水杨酸」会把含水杨酸的产品排在前面，并标出它和什么冲突。</li>
+      <li><strong>推荐是规则引擎，不是价高者得。</strong>先按肤质、预算、诉求过滤，再按匹配度排序，最后跑一遍成分冲突规则。</li>
+      <li><strong>每条提醒都有出处。</strong>冲突规则旁边的「用户原话」直接取自清洗后的评论，可点开看上下文。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">已知局限</h2>
+    <ul class="method">
+      <li>产品价格、容量、成分标记是<b>演示数据</b>，用于说明方法，不能作为购买依据。</li>
+      <li>价格是采集时的公开标价，可能已经变动；成分标记由人工整理，不排除误差。</li>
+      <li>评论只覆盖小红书一个平台，且偏年轻女性用户，结论不能外推到全部人群。</li>
+      <li>冲突规则是保守的化学/配方常识简化版，不区分浓度与配方体系，属于「提醒」而不是「诊断」。</li>
+      <li>不构成医疗建议。持续泛红、爆痘、过敏请及时就医。</li>
+    </ul>
+  </section>
+
+  <a class="nextstep" href="index.html">
+    <span><b>回到首页</b>，从搜索或者配一套开始。</span>
+    <span class="maplink">回首页 →</span>
+  </a>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="fleur">❀</p>
+    <p>肤择 SkinPick · 课程演示项目 · 产品价格与成分信息为演示数据，购买请以官方信息为准。</p>
+    <p>本工具不构成医疗建议。持续泛红、爆痘、过敏请及时就医。</p>
+      <p>与所涉品牌无隶属或合作关系，本站不销售任何商品。</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

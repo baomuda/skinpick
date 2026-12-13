@@ -61,8 +61,22 @@
       <li><strong>洗。</strong>去广告、去「求链接」、去重复短评、去纯表情，只留有信息量的长评论；再做需求分类（12 类）与痛感/空白标记。</li>
       <li><strong>算。</strong>把每类需求的提及量、痛感率、供给空白、竞争密度合成机会分；同一套打分用来判断「值不值得做」。</li>
       <li><strong>用。</strong>产品库按品类、肤质、价格、成分标记建索引；推荐走规则引擎（过滤 → 排序 → 冲突检测），冲突规则每条挂用户原话。</li>
-      <li><strong>更。</strong>上面四步不是一次性做完就冻结：<code>python tools/refresh.py</code> 一条命令重跑清洗、统计、证据、产品库和体检，同时给每份 JSON 打上刷新时间；本机计划任务每周一自动跑一次，跑完推送，线上跟着重新发布。</li>
+      <li><strong>更。</strong>上面四步不是一次性做完就冻结：GitHub Actions 每天 06:20（北京时间）自动检出仓库、重跑清洗 → 统计 → 证据 → 产品库体检，把结果提交回来，Pages 跟着重新发布。页面上的刷新时间和下面的运行记录都是它写的，没有任何一步需要我在电脑上点。</li>
     </ol>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">今日样本</h2>
+    <p class="hint">每天按日期从清洗后的评论里抽 6 条原话（同一天多次刷新抽到的是同一批，隔天换一批）。这是「数据在动」最直观的证据：不是写死的引用。</p>
+    <ul id="dailyQuotes" class="quotes"></ul>
+    <div id="dailyHot" class="chips hotchips"></div>
+    <p id="dailyDate" class="hint"></p>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">后台运行记录</h2>
+    <p class="hint">云端每次跑完都会追一条记录：什么时候跑的、跑了多久、这次有多少评论和产品、有没有通过体检。最近 40 次留在这里。</p>
+    <div id="runLog" class="runlog"></div>
   </section>
 
   <section class="card">

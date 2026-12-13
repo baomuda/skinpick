@@ -24,12 +24,14 @@
   }
 
   async function boot() {
-    const [products, rules, evidence, stats, meta] = await Promise.all([
+    const [products, rules, evidence, stats, meta, history, daily] = await Promise.all([
       loadJSON('data/products.json', []),
       loadJSON('data/rules.json', { rules: [], profile_rules: [], order: [] }),
       loadJSON('data/evidence.json', []),
       loadJSON('data/stats.json', null),
       loadJSON('data/meta.json', null),
+      loadJSON('data/history.json', null),
+      loadJSON('data/daily.json', null),
     ]);
     state.products = Array.isArray(products) ? products : (products.products || []);
     state.rules = rules.rules || [];
@@ -39,6 +41,8 @@
     (Array.isArray(evidence) ? evidence : []).forEach((e) => { if (e && e.key) state.evidence[e.key] = e; });
     state.stats = stats;
     state.meta = meta;
+    state.history = history;
+    state.daily = daily;
 
     buildIndex();
     restore();
@@ -47,7 +51,7 @@
     else if (PAGE === 'search') initSearch();
     else if (PAGE === 'plan') initPlan();
     else if (PAGE === 'cabinet') initCabinet();
-    else if (PAGE === 'data') renderStats();
+    else if (PAGE === 'data') { renderStats(); renderCloud(); }
 
     document.documentElement.dataset.ready = '1';
   }
@@ -243,8 +247,46 @@
       else {
         const days = Math.floor((Date.now() - new Date(m.generatedAt).getTime()) / 86400000);
         const stale = days > 45 ? `（已经 ${days} 天没刷新了，建议重跑一次）` : '';
-        upd.innerHTML = `数据刷新于 <b>${esc(m.generatedAtText)}</b>${stale}。页面上的每个数字都来自 <code>app/data/*.json</code>，由 <code>python tools/refresh.py</code> 一条命令生成，没有写死在 HTML 里。`;
+        const who = m.pipeline ? `，由 <code>${esc(m.pipeline)}</code> 自动跑` : '';
+        upd.innerHTML = `数据刷新于 <b>${esc(m.generatedAtText)}</b>${stale}。页面上的每个数字都来自 <code>data/*.json</code>${who}，没有写死在 HTML 里。`;
       }
+    }
+  }
+
+  /* ---------- 数据页：后台运行记录 + 今日样本 ---------- */
+  function renderCloud() {
+    const h = state.history || {};
+    const runs = Array.isArray(h.runs) ? h.runs.slice().reverse().slice(0, 8) : [];
+    const log = $('#runLog');
+    if (log) {
+      if (!runs.length) {
+        log.innerHTML = '<p class="empty">还没有运行记录。云端任务第一次跑完就会出现在这里。</p>';
+      } else {
+        const last = runs[0];
+        const total = (h.runs || []).length;
+        log.innerHTML = `<p class="runlog-head">最近一次：<b>${esc(last.atText)}</b> · 用时 ${last.seconds}s · 评论 ${last.comments ? last.comments.valid : '—'} 条 · 产品 ${last.products || '—'} 支 · ${last.ok ? '✓ 体检通过' : '✗ 有异常'}<span class="runlog-count">已累计 ${total} 次</span></p>
+        <div class="runlog-table">${runs.map((r) => `<div class="runlog-row">
+          <b>${esc(r.atText)}</b>
+          <span>${r.comments ? r.comments.raw.toLocaleString('zh-CN') + ' → ' + r.comments.valid : '—'} 条</span>
+          <span>${r.products || '—'} 支</span>
+          <span>${r.seconds}s</span>
+          <span class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓' : '✗'}</span>
+        </div>`).join('')}</div>`;
+      }
+    }
+
+    const d = state.daily;
+    const dq = $('#dailyQuotes');
+    const dd = $('#dailyDate');
+    const dh = $('#dailyHot');
+    if (dd) dd.textContent = d && d.date ? `今天是 ${d.date}，下面这批原话按日期抽出来的；同一天刷新不会变，明天换一批。` : '';
+    if (dq) {
+      if (!d || !(d.quotes || []).length) dq.innerHTML = '<li class="empty">还没有今日样本。</li>';
+      else dq.innerHTML = d.quotes.map((q) => `<li><blockquote>${esc(q.text)}<span class="src">— ${esc(q.keyword || '小红书')} · 赞 ${q.like || 0}</span></blockquote>${(q.cats || []).length ? `<span class="qtag">${(q.cats || []).map(esc).join(' · ')}</span>` : ''}</li>`).join('');
+    }
+    if (dh) {
+      if (!d || !(d.hotTerms || []).length) dh.innerHTML = '';
+      else dh.innerHTML = `<span class="hotlabel">今日高频词</span>` + d.hotTerms.map((t) => `<span class="chip">${esc(t.term)} <b>${t.n}</b></span>`).join('');
     }
   }
 

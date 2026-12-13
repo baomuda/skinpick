@@ -1,0 +1,52 @@
+name: 数据自动刷新
+
+# 云端每天自己跑一遍数据流水线：清洗 → 统计 → 证据 → 产品库体检 → 写回 JSON。
+# 跑完把 data/ 提交回来，GitHub Pages 随即重新发布。不需要任何人打开电脑。
+
+on:
+  schedule:
+    # UTC 22:20 = 北京时间次日 06:20
+    - cron: '20 22 * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/**'
+      - 'data-src/**'
+      - '.github/workflows/refresh.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: 重跑数据流水线
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 跑流水线
+        run: python pipeline/refresh_cloud.py
+
+      - name: 提交并推送
+        run: |
+          git config user.name  'skinpick-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          if git diff --cached --quiet; then
+            echo '本次运行没有产生变化'
+          else
+            git commit -m "data: 云端自动刷新 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+            git push
+          fi

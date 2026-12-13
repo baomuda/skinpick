@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-13T22:34:36+08:00",
- "generatedAtText": "2026-12-13 22:34",
+ "generatedAt": "2026-12-13T22:42:58+08:00",
+ "generatedAtText": "2026-12-13 22:42",
  "generatedAtDate": "2026-12-13",
  "products": 124,
  "brands": 81,
@@ -12,37 +12,38 @@
   "raw": 6616,
   "valid": 967,
   "notes": 169,
-  "rate": 14.6
+  "rate": 0
  },
  "sources": {
   "comments": "小红书公开评论（关键词检索 → 笔记详情 → 评论含楼中楼）",
-  "products": "人工整理的演示产品库 + data/prices.csv 手工核价 + data/products.extra.json 新片"
+  "products": "人工整理的演示产品库 + 人工核价"
  },
  "stages": [
   {
-   "name": "comments",
+   "name": "clean",
    "ok": true,
-   "seconds": 0.6,
-   "note": "clean / analyze / evidence 完成"
+   "seconds": 0.4
   },
   {
-   "name": "products",
+   "name": "analyze",
    "ok": true,
-   "seconds": 0.0,
-   "note": "新增 0 支，改价 0 支"
+   "seconds": 0.1
   },
   {
-   "name": "meta",
+   "name": "evidence",
    "ok": true,
-   "seconds": 0.0,
-   "note": "meta"
+   "seconds": 0.1
   },
   {
-   "name": "check",
+   "name": "validate",
    "ok": true,
-   "seconds": 0.1,
-   "note": "\"problemCount\": 0"
+   "seconds": 0
   }
  ],
- "pipeline": "python tools/refresh.py"
+ "pipeline": "GitHub Actions · pipeline/refresh_cloud.py",
+ "cloud": {
+  "trigger": "local",
+  "runId": "",
+  "sha": ""
+ }
 }

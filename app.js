@@ -267,7 +267,7 @@
         log.innerHTML = `<p class="runlog-head">最近一次：<b>${esc(last.atText)}</b> · 用时 ${last.seconds}s · 评论 ${last.comments ? last.comments.valid : '—'} 条 · 产品 ${last.products || '—'} 支 · ${last.ok ? '✓ 体检通过' : '✗ 有异常'}<span class="runlog-count">已累计 ${total} 次</span></p>
         <div class="runlog-table">${runs.map((r) => `<div class="runlog-row">
           <b>${esc(r.atText)}</b>
-          <span>${r.comments ? r.comments.raw.toLocaleString('zh-CN') + ' → ' + r.comments.valid : '—'} 条</span>
+          <span>${r.comments ? r.comments.raw.toLocaleString('zh-CN') + ' → ' + r.comments.valid : '—'} 条${r.added ? ` <em class="plusn">+${r.added}</em>` : ''}</span>
           <span>${r.products || '—'} 支</span>
           <span>${r.seconds}s</span>
           <span class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓' : '✗'}</span>
@@ -279,9 +279,9 @@
     const dq = $('#dailyQuotes');
     const dd = $('#dailyDate');
     const dh = $('#dailyHot');
-    if (dd) dd.textContent = d && d.date ? `今天是 ${d.date}，下面这批原话按日期抽出来的；同一天刷新不会变，明天换一批。` : '';
+    if (dd) dd.textContent = d && d.date ? `这批原话来自 ${d.date} 的那次云端运行；下次跑完换一批。` : '';
     if (dq) {
-      if (!d || !(d.quotes || []).length) dq.innerHTML = '<li class="empty">还没有今日样本。</li>';
+      if (!d || !(d.quotes || []).length) dq.innerHTML = '<li class="empty">还没有本周样本。</li>';
       else dq.innerHTML = d.quotes.map((q) => `<li><blockquote>${esc(q.text)}<span class="src">— ${esc(q.keyword || '小红书')} · 赞 ${q.like || 0}</span></blockquote>${(q.cats || []).length ? `<span class="qtag">${(q.cats || []).map(esc).join(' · ')}</span>` : ''}</li>`).join('');
     }
     if (dh) {

@@ -349,4 +349,4 @@ select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(
 @media (max-width:640px){
   .runlog-row{grid-template-columns:1fr 1fr;row-gap:3px;font-size:12px}
   .runlog-count{float:none;display:block;margin-top:4px}
-}
+}.plusn{font-style:normal;color:var(--ok);font-weight:600;font-size:11.5px}

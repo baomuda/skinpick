@@ -70,6 +70,62 @@ def stage(script, note=''):
     return ok, cost, note
 
 
+def merge_inbox():
+    """把 data-src/inbox/*.jsonl 增量并入 data-src/raw/，只加不删。
+
+    采集一次（本机跑 crawler）→ 把新 jsonl 丢进 data-src/inbox/ → 提交 → 云端自动并库重算。
+    同一个 id 只保留最先出现的那条，永远不会因为重跑而丢数据。
+    """
+    inbox = os.path.join(BASE, 'data-src', 'inbox')
+    raw = os.path.join(BASE, 'data-src', 'raw')
+    if not os.path.isdir(inbox):
+        return 0, 0
+    added_total = files = 0
+    for name in sorted(os.listdir(inbox)):
+        if not name.endswith('.jsonl'):
+            continue
+        src = os.path.join(inbox, name)
+        dst = os.path.join(raw, name)
+        have = set()
+        if os.path.exists(dst):
+            with open(dst, encoding='utf-8') as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    rid = row.get('comment_id') or row.get('note_id')
+                    if rid:
+                        have.add(str(rid))
+        added = 0
+        with open(dst, 'a', encoding='utf-8', newline='\n') as out:
+            with open(src, encoding='utf-8') as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    rid = str(row.get('comment_id') or row.get('note_id') or '')
+                    if rid and rid in have:
+                        continue
+                    if rid:
+                        have.add(rid)
+                    out.write(line + '\n')
+                    added += 1
+        os.remove(src)
+        files += 1
+        added_total += added
+        if added:
+            print(f'  + {name}：新增 {added} 条（只增不删）')
+    return files, added_total
+
+
 def validate_products(items):
     """和 app/validate_data.mjs 同一套规则，云端用 Python 再拦一遍。"""
     problems = []
@@ -143,6 +199,14 @@ def main():
     print(f'== 云端刷新 {started.strftime("%Y-%m-%d %H:%M:%S")} ==')
     os.makedirs(BUILD, exist_ok=True)
 
+    files, added = merge_inbox()
+    if files:
+        print(f'  ✓ 收件箱并入 {added} 条新数据（{files} 个文件）')
+
+    prev_meta = load(os.path.join(DATA, 'meta.json'), {}) or {}
+    prev_comments = (prev_meta.get('comments') or {}).get('raw') or 0
+    prev_products = prev_meta.get('products') or 0
+
     stages, ok_all = [], True
     for script in ('clean.py', 'analyze.py', 'evidence.py'):
         ok, cost, _ = stage(script)
@@ -169,6 +233,18 @@ def main():
     clean = load(os.path.join(BUILD, 'clean.json'), [])
     stats = load(os.path.join(BUILD, 'clean_stats.json'), {}) or {}
     analysis = load(os.path.join(BUILD, 'analysis.json'), {}) or {}
+
+    # 只增不删：这一轮的数字不能比上一轮小，小了就是数据被覆盖/丢了，直接失败
+    cur_comments = stats.get('raw') or 0
+    if cur_comments < prev_comments:
+        print(f'  × 评论总数下降：{prev_comments} → {cur_comments}，拒绝覆盖，终止')
+        return 1
+    if len(items) < prev_products:
+        print(f'  × 产品数下降：{prev_products} → {len(items)}，拒绝覆盖，终止')
+        return 1
+    delta = cur_comments - prev_comments
+    if delta:
+        print(f'  ✓ 本轮新增评论 {delta} 条（{prev_comments} → {cur_comments}）')
 
     daily = build_daily(clean, analysis)
     dump(os.path.join(DATA, 'daily.json'), daily)
@@ -199,6 +275,7 @@ def main():
             'products': '人工整理的演示产品库 + 人工核价',
         },
         'stages': stages,
+        'inboxAdded': added,
         'pipeline': 'GitHub Actions · pipeline/refresh_cloud.py',
         'cloud': {
             'trigger': os.environ.get('GITHUB_EVENT_NAME') or 'local',
@@ -222,6 +299,7 @@ def main():
         'comments': meta['comments'],
         'products': meta['products'],
         'brands': meta['brands'],
+        'added': delta,
     })
     hist = {'runs': runs[-HISTORY_KEEP:], 'updatedAt': t.isoformat(timespec='seconds')}
     dump(history_path, hist)

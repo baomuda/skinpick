@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-13T22:42:58+08:00",
- "generatedAtText": "2026-12-13 22:42",
+ "generatedAt": "2026-12-13T22:49:06+08:00",
+ "generatedAtText": "2026-12-13 22:49",
  "generatedAtDate": "2026-12-13",
  "products": 124,
  "brands": 81,
@@ -40,6 +40,7 @@
    "seconds": 0
   }
  ],
+ "inboxAdded": 0,
  "pipeline": "GitHub Actions · pipeline/refresh_cloud.py",
  "cloud": {
   "trigger": "local",

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T22:49:06+08:00",
+ "generatedAt": "2026-12-13T22:49:51+08:00",
  "generatedAtText": "2026-12-13 22:49",
  "generatedAtDate": "2026-12-13",
  "products": 124,
@@ -22,7 +22,7 @@
   {
    "name": "clean",
    "ok": true,
-   "seconds": 0.4
+   "seconds": 0.3
   },
   {
    "name": "analyze",
@@ -32,7 +32,7 @@
   {
    "name": "evidence",
    "ok": true,
-   "seconds": 0.1
+   "seconds": 0.0
   },
   {
    "name": "validate",
@@ -43,8 +43,8 @@
  "inboxAdded": 0,
  "pipeline": "GitHub Actions · pipeline/refresh_cloud.py",
  "cloud": {
-  "trigger": "local",
-  "runId": "",
-  "sha": ""
+  "trigger": "push",
+  "runId": "49123827897",
+  "sha": "66af93a"
  }
 }

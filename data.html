@@ -50,6 +50,7 @@
   <section class="card">
     <h2 class="card-title">先看数字</h2>
     <div id="dataStats" class="stats"></div>
+    <p id="dataUpdated" class="hint"></p>
     <p class="hint">有效留存率 = 清洗后保留的评论 / 抓到的原始评论。丢掉的部分主要是「求链接」「已购入」「蹲」这类不含信息的短评。</p>
   </section>
 
@@ -60,6 +61,7 @@
       <li><strong>洗。</strong>去广告、去「求链接」、去重复短评、去纯表情，只留有信息量的长评论；再做需求分类（12 类）与痛感/空白标记。</li>
       <li><strong>算。</strong>把每类需求的提及量、痛感率、供给空白、竞争密度合成机会分；同一套打分用来判断「值不值得做」。</li>
       <li><strong>用。</strong>产品库按品类、肤质、价格、成分标记建索引；推荐走规则引擎（过滤 → 排序 → 冲突检测），冲突规则每条挂用户原话。</li>
+      <li><strong>更。</strong>上面四步不是一次性做完就冻结：<code>python tools/refresh.py</code> 一条命令重跑清洗、统计、证据、产品库和体检，同时给每份 JSON 打上刷新时间；本机计划任务每周一自动跑一次，跑完推送，线上跟着重新发布。</li>
     </ol>
   </section>
 

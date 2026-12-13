@@ -1,0 +1,48 @@
+{
+ "generatedAt": "2026-12-13T22:34:36+08:00",
+ "generatedAtText": "2026-12-13 22:34",
+ "generatedAtDate": "2026-12-13",
+ "products": 124,
+ "brands": 81,
+ "flags": 35,
+ "cats": 14,
+ "priceMin": 15,
+ "priceMax": 3500,
+ "comments": {
+  "raw": 6616,
+  "valid": 967,
+  "notes": 169,
+  "rate": 14.6
+ },
+ "sources": {
+  "comments": "小红书公开评论（关键词检索 → 笔记详情 → 评论含楼中楼）",
+  "products": "人工整理的演示产品库 + data/prices.csv 手工核价 + data/products.extra.json 新片"
+ },
+ "stages": [
+  {
+   "name": "comments",
+   "ok": true,
+   "seconds": 0.6,
+   "note": "clean / analyze / evidence 完成"
+  },
+  {
+   "name": "products",
+   "ok": true,
+   "seconds": 0.0,
+   "note": "新增 0 支，改价 0 支"
+  },
+  {
+   "name": "meta",
+   "ok": true,
+   "seconds": 0.0,
+   "note": "meta"
+  },
+  {
+   "name": "check",
+   "ok": true,
+   "seconds": 0.1,
+   "note": "\"problemCount\": 0"
+  }
+ ],
+ "pipeline": "python tools/refresh.py"
+}

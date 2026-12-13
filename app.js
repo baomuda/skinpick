@@ -8,7 +8,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const state = {
-    products: [], rules: [], profileRules: [], order: [], evidence: {}, stats: null,
+    products: [], rules: [], profileRules: [], order: [], evidence: {}, stats: null, meta: null,
     quiz: { skin: '', needs: [], budget: 300, flags: [] },
     plan: [],
     planMode: 'value', // value = 够用就好（省钱优先）；max = 预算内选更好的
@@ -24,11 +24,12 @@
   }
 
   async function boot() {
-    const [products, rules, evidence, stats] = await Promise.all([
+    const [products, rules, evidence, stats, meta] = await Promise.all([
       loadJSON('data/products.json', []),
       loadJSON('data/rules.json', { rules: [], profile_rules: [], order: [] }),
       loadJSON('data/evidence.json', []),
       loadJSON('data/stats.json', null),
+      loadJSON('data/meta.json', null),
     ]);
     state.products = Array.isArray(products) ? products : (products.products || []);
     state.rules = rules.rules || [];
@@ -37,6 +38,7 @@
     state.evidence = {};
     (Array.isArray(evidence) ? evidence : []).forEach((e) => { if (e && e.key) state.evidence[e.key] = e; });
     state.stats = stats;
+    state.meta = meta;
 
     buildIndex();
     restore();
@@ -215,6 +217,7 @@
   /* ---------- 通用渲染 ---------- */
   function renderStats() {
     const s = state.stats || {};
+    const m = state.meta || {};
     const hero = $('#heroSample');
     if (hero) hero.textContent = s.valid ? s.valid.toLocaleString('zh-CN') : '—';
     const el = $('#dataStats'); if (!el) return;
@@ -224,7 +227,25 @@
       { b: s.valid && s.raw ? (s.valid / s.raw * 100).toFixed(1) + '%' : '—', t: '有效留存率' },
       { b: s.notes ? s.notes : '—', t: '覆盖笔记' },
     ];
+    if (m.products) {
+      cells.push(
+        { b: m.products, t: '产品' },
+        { b: m.brands, t: '品牌' },
+        { b: m.flags, t: '成分标记' },
+        { b: m.cats, t: '品类' },
+      );
+    }
     el.innerHTML = cells.map((c) => `<div class="stat"><b>${c.b}</b><span>${c.t}</span></div>`).join('');
+
+    const upd = $('#dataUpdated');
+    if (upd) {
+      if (!m.generatedAt) { upd.textContent = ''; }
+      else {
+        const days = Math.floor((Date.now() - new Date(m.generatedAt).getTime()) / 86400000);
+        const stale = days > 45 ? `（已经 ${days} 天没刷新了，建议重跑一次）` : '';
+        upd.innerHTML = `数据刷新于 <b>${esc(m.generatedAtText)}</b>${stale}。页面上的每个数字都来自 <code>app/data/*.json</code>，由 <code>python tools/refresh.py</code> 一条命令生成，没有写死在 HTML 里。`;
+      }
+    }
   }
 
   let toastEl, toastTimer;

@@ -15,7 +15,23 @@
    "products": 124,
    "brands": 81,
    "added": 0
+  },
+  {
+   "at": "2026-12-14T18:01:07+08:00",
+   "atText": "2026-12-14 18:01",
+   "ok": true,
+   "trigger": "schedule",
+   "seconds": 0.4,
+   "comments": {
+    "raw": 6616,
+    "valid": 967,
+    "notes": 169,
+    "rate": 0
+   },
+   "products": 124,
+   "brands": 81,
+   "added": 0
   }
  ],
- "updatedAt": "2026-12-13T22:49:51+08:00"
+ "updatedAt": "2026-12-14T18:01:07+08:00"
 }

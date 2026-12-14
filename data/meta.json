@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-13T22:49:51+08:00",
- "generatedAtText": "2026-12-13 22:49",
- "generatedAtDate": "2026-12-13",
+ "generatedAt": "2026-12-14T18:01:07+08:00",
+ "generatedAtText": "2026-12-14 18:01",
+ "generatedAtDate": "2026-12-14",
  "products": 124,
  "brands": 81,
  "flags": 35,
@@ -43,8 +43,8 @@
  "inboxAdded": 0,
  "pipeline": "GitHub Actions · pipeline/refresh_cloud.py",
  "cloud": {
-  "trigger": "push",
-  "runId": "49123827897",
-  "sha": "66af93a"
+  "trigger": "schedule",
+  "runId": "49260357677",
+  "sha": "5d5ec4a"
  }
 }
